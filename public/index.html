@@ -621,7 +621,14 @@
     *, *::before, *::after { animation: none !important; transition: none !important; }
     .modal { transform: none !important; }
     .btn-spinner { animation: spin .8s linear infinite !important; }
-  </style>
+  
+    /* welcome note in the thank-you modal (shown for accepted RSVPs) */
+    .welcome-note { margin: -6px 0 24px; padding: 18px 20px 16px; text-align: center;
+      background: linear-gradient(180deg, #FDF4F4 0%, #F9ECEC 100%); border: 1px solid rgba(201,134,143,0.28); border-radius: 10px; }
+    .welcome-orn { display: block; color: #C9868F; font-size: 14px; line-height: 1; margin-bottom: 8px; }
+    .welcome-note p { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 16px; font-weight: 500;
+      line-height: 1.65; color: #24345C; margin: 0; }
+</style>
 </head>
 <body>
 
@@ -921,6 +928,10 @@
             We&rsquo;re so happy to celebrate our special day with you.
           </p>
           <div class="summary-card" id="summaryCard"></div>
+          <div class="welcome-note" id="welcomeNote">
+            <span class="welcome-orn">&#10045;</span>
+            <p>Welcome to our wedding! We&rsquo;re so grateful you&rsquo;re here to celebrate this special moment with us. Thank you for the love, support, and memories we&rsquo;ve shared and for being part of the beginning of our forever. Enjoy the celebration.</p>
+          </div>
           <div class="modal-actions">
             <button class="btn-modal-close" onclick="closeModal()">Back to RSVP</button>
           </div>
@@ -1170,6 +1181,7 @@
         '<div class="summary-row"><span class="summary-label">Attending</span><span class="summary-value">' + (summary.seatCount || 0) + '</span></div>' +
         '<div class="summary-row"><span class="summary-label">Guest Name(s)</span>' + namesHtml + '</div>' +
         (summary.message ? '<div class="summary-row"><span class="summary-label">Your Message</span><span class="summary-message">' + esc(summary.message) + '</span></div>' : '');
+      document.getElementById('welcomeNote').style.display = isAccept ? '' : 'none';
       document.getElementById('modalOverlay').classList.add('active');
     }
 
